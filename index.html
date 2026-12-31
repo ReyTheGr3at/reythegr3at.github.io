@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07080a">
 <link rel="canonical" href="https://reythegr3at.github.io/">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://cloud.umami.is/script.js; connect-src https://cloud.umami.is https://gateway.umami.is; img-src data:; base-uri 'none'; form-action 'none'">
 <title>ReyTheGr3at • PUBG streams &amp; socials</title>
 <meta name="description" content="Watch ReyTheGr3at play PUBG on Xbox Series X. Catch the squad on Mondays, Tuesdays and Thursdays at 8:30 PM Central.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 -75 160 160'%3E%3Crect x='-80' y='-75' width='160' height='160' rx='34' fill='%2307080a'/%3E%3Cpath fill='%23efcd83' fill-rule='evenodd' d='M-70-33L-28-7 0-51 28-7 70-33 54 22H-54ZM-52 31H52L49 41H-49ZM0-24L11-5 0 12 -11-5Z'/%3E%3C/svg%3E">
@@ -114,7 +114,28 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 @media(max-height:810px){main{padding-top:max(26px,env(safe-area-inset-top));padding-bottom:max(32px,env(safe-area-inset-bottom))}.royal{margin-bottom:14px}.schedule{margin:20px 0 14px}.code{margin-top:16px}footer{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform-origin:center}.social:hover,.social:active,button:hover,button:active{transform:none}}
 @media(forced-colors:active){h1 svg{display:none}h1::after{content:"ReyTheGr3at";font-size:1.45rem}.social,.code{border:1px solid CanvasText}}
+.privacy{font-size:.83rem;line-height:1.55;color:#bcbec7;max-width:28rem;margin:4px auto 0}
+.privacy summary{width:fit-content;padding:10px 12px;margin:auto;cursor:pointer}
+.privacy summary:hover,.privacy[open] summary{color:var(--gold)}
+.privacy summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.privacy p{background:#111216;border:1px solid #33353b;padding:14px 16px;border-radius:12px}
 </style>
+<script>
+window.cleanAnalytics = function(type, payload) {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return false;
+  let referrer = '';
+  if (payload.referrer) {
+    try {
+      const source = new URL(payload.referrer);
+      if (source.protocol === 'https:' || source.protocol === 'http:') referrer = source.origin;
+    } catch {}
+  }
+  return {...payload, url:'/', referrer};
+};
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="38c4400a-2fc9-49d7-8258-3735c40b866d" data-domains="reythegr3at.github.io"
+ data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"
+ data-before-send="cleanAnalytics" referrerpolicy="no-referrer"></script>
 </head>
 <body>
 <div class="background" aria-hidden="true">
@@ -286,6 +307,10 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 </section>
 <div id="status" role="status"></div>
 <footer>I'm here for a good time, not a long time.</footer>
+<details class="privacy">
+ <summary>Privacy</summary>
+ <p>I use Umami to count visits, social link clicks and taps on the creator code copy button. Umami processes your IP address and browser information to estimate visitor counts and approximate location. It also reports device type and the referring site when available. This page uses no tracking cookies and skips analytics when your browser signals Global Privacy Control or Do Not Track.</p>
+</details>
 </main>
 <script>
 const button=document.querySelector('#copy'),code=document.querySelector('#code'),label=button.querySelector('span'),feedback=document.querySelector('#status');
