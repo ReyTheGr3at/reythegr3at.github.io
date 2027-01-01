@@ -119,6 +119,14 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .privacy summary:hover,.privacy[open] summary{color:var(--gold)}
 .privacy summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
 .privacy p{background:#111216;border:1px solid #33353b;padding:14px 16px;border-radius:12px}
+.labFeature{display:block;position:relative;margin:0 0 clamp(13px,1.9vh,20px);border-radius:3.5% / 15%;box-shadow:0 3px 24px #ff49361b,0 6px 16px #0004;transition:transform .18s,filter .18s,box-shadow .18s}
+.labFeature svg{width:100%;height:auto;display:block;pointer-events:none;user-select:none}
+@media(hover:hover){.labFeature:hover{filter:brightness(1.095);box-shadow:0 3px 30px #e6322c36,0 6px 16px #0004}}
+@media(prefers-reduced-motion:no-preference){
+ @media(hover:hover){.labFeature:hover{transform:translateY(-2px)}}
+ .labFeature:active{transform:scale(.985)}
+}
+@media(forced-colors:active){.labFeature svg{display:none}.labFeature{border:2px solid LinkText;padding:1rem}.labFeature:after{content:"PUBG Damage Lab →";font-weight:700}}
 </style>
 <script>
 window.cleanAnalytics = function(type, payload) {
@@ -263,6 +271,64 @@ window.cleanAnalytics = function(type, payload) {
  Mon, Tue &amp; Thu <span class="separator" aria-hidden="true"></span><time datetime="20:30">8:30 PM CT</time>
 </p>
 </header>
+<a class="labFeature" href="/damage-lab/" data-umami-event="Damage Lab" aria-label="Open PUBG Damage Lab">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 104" width="460" height="104" focusable="false" aria-hidden="true">
+<defs>
+ <linearGradient id="dlEdge" x1="0" y1="0" x2="1" y2=".25">
+  <stop stop-color="#ff5152"/><stop offset=".22" stop-color="#b6382c"/><stop offset=".57" stop-color="#99412c"/><stop offset="1" stop-color="#f1c877"/>
+ </linearGradient>
+ <linearGradient id="dlBase" x2="1" y2=".27"><stop stop-color="#41141a"/><stop offset=".45" stop-color="#211215"/><stop offset=".78" stop-color="#1d1414"/><stop offset="1" stop-color="#3d2618"/></linearGradient>
+ <radialGradient id="dlRed"><stop stop-color="#e93429" stop-opacity=".64"/><stop offset="1" stop-color="#e82018" stop-opacity="0"/></radialGradient>
+ <linearGradient id="dlMetal" x2=".35" y2="1"><stop stop-color="#fff4cd"/><stop offset=".4" stop-color="#ffdc91"/><stop offset="1" stop-color="#ae713d"/></linearGradient>
+ <linearGradient id="dlSteel" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#fff6dc"/><stop offset=".58" stop-color="#ebc684"/><stop offset="1" stop-color="#b87342"/></linearGradient>
+ <linearGradient id="dlAction" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="#ffedb8"/><stop offset="1" stop-color="#e5ac52"/></linearGradient>
+ <pattern id="dlGrid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13V0H13" fill="none" stroke="#ed8177" stroke-opacity=".13"/></pattern>
+ <clipPath id="dlCrop"><rect x="1" y="1" width="458" height="102" rx="15"/></clipPath>
+</defs>
+<g clip-path="url(#dlCrop)">
+ <rect width="460" height="104" fill="url(#dlBase)"/>
+ <rect width="168" height="104" fill="url(#dlGrid)"/>
+ <ellipse cx="48" cy="52" rx="99" ry="86" fill="url(#dlRed)"/>
+ <path fill="#ff6554" opacity=".09" d="M-15 104 43 0H58L0 104ZM9 104 67 0H123L65 104Z"/>
+ <path fill="#efbc70" opacity=".065" d="M334 104 392 0H406L348 104ZM356 104 414 0H419L361 104ZM384 104 442 0H475L417 104Z"/>
+ <g stroke="#ff5744" fill="none" stroke-width="1">
+  <circle cx="54" cy="44" r="35" opacity=".55" stroke-dasharray="2.6 3.5"/><circle cx="54" cy="44" r="31.2" opacity=".48"/>
+ </g>
+ <path fill="#ff9372" d="M13 23l8 3-5-6zM79 22l7-11-2 8zM88 54l10-4-7 6zM19 61l-9 9 11-5zM65 14l6-11-1 8zM18 49l-10-2 9-1zM85 66l10 5-8-1z"/>
+ <g id="damageHelmet" transform="rotate(-9 53 45)">
+  <path fill="#190e0f" stroke="#341714" stroke-width="4" d="M24 46Q23 17 53 17Q77 17 81 40L85 43V62L78 67H67L65 72H42L39 64H27Z"/>
+  <path fill="url(#dlMetal)" d="M24 44C25 27 36 17 51 17Q73 16 80 39L47 33L42 29H35L29 35V44Z"/>
+  <path fill="#fff6d8" d="M28 34Q44 6 71 27Q46 12 28 34Z"/>
+  <path fill="#6c432d" d="M55 17Q73 19 80 39L70 37Q66 24 55 17Z" opacity=".65"/>
+  <path fill="url(#dlSteel)" fill-rule="evenodd" d="M24 46L31 44L32 36L37 32H41L46 36L81 42L84 45V61L78 65H47L44 59L40 58L39 65H31L26 61ZM48 41L46 51L80 55V46Z"/>
+  <path fill="#291918" d="M28 49L36 46L37 61H32L30 59ZM44 67H68L63 72H46Z"/>
+  <path d="M49 45L76 48V50L49 48Z" fill="#a43b2e"/>
+  <path d="M49 45L57 46V48L49 47Z" fill="#ff6854"/>
+  <circle cx="38" cy="39" r="3.15" fill="#51352a"/><circle cx="38" cy="39" r="1.65" fill="#ffd799"/>
+  <path d="M50 17L54 25L50 26L56 34L54 28L59 27L56 21L62 18L56 19Z" fill="#402327"/>
+  <path d="M70 44L75 52L70 52L79 64L76 56L81 55L75 51Z" fill="#5b3531"/>
+  <path d="M55 59L74 61M50 39L78 44" fill="none" stroke="#fff2c4" stroke-width="1.3" opacity=".76"/>
+ </g>
+ <g transform="translate(72 31)">
+  <path d="M-16-16L-5-5M5-5L16-16M5 5L16 16M-5 5L-16 16" fill="none" stroke="#720711" stroke-width="7"/>
+  <path d="M-16-16L-5-5M5-5L16-16M5 5L16 16M-5 5L-16 16" fill="none" stroke="#ff352f" stroke-width="4"/>
+  <path fill="#fff7d2" d="M0-10L2-3L7-5L3 0L9 2L2 2L1 9L-2 3L-8 5L-3 0L-9-3L-2-2Z"/>
+ </g>
+ <rect x="20" y="82" width="67" height="7.5" rx="1.7" fill="#210f11" stroke="#ffaaa0" stroke-opacity=".72"/>
+ <path d="M22 84H40V87.5H22Z" fill="#ff393a"/>
+ <path d="M42 84H85V87.5H42Z" fill="#6f4444"/>
+ <path d="M53 84V88M65 84V88M76 84V88" stroke="#280f11" stroke-width="1.6"/>
+ <g transform="translate(108 0)">
+  <text y="62" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="27" letter-spacing="-.7"><tspan fill="#fff7ee">PUBG</tspan><tspan fill="#ffda8a" dx="7">DAMAGE LAB</tspan></text>
+ </g>
+ <g transform="translate(413 52)">
+  <rect x="-22" y="-22" width="44" height="44" rx="13" fill="url(#dlAction)"/>
+  <path d="M-10 0H10M1-9L10 0L1 9" fill="none" stroke="#2c160d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+</g>
+<rect x="1" y="1" width="458" height="102" rx="15" fill="none" stroke="url(#dlEdge)" stroke-width="1.8"/>
+</svg>
+</a>
 <nav aria-label="Watch and follow ReyTheGr3at">
 <a class="social tiktok" data-umami-event="TikTok" target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@reythegr3at">
  <svg aria-hidden="true" viewBox="0 0 32 32"><defs><path id="note" d="M17.8 2H23a7 7 0 0 0 7 7v5.2a12 12 0 0 1-7-2.17v9.31a9.26 9.26 0 1 1-9.26-9.26q.9 0 1.6.13v5.38a4.3 4.3 0 0 0-1.6-.33 4.05 4.05 0 1 0 4.06 4.08Z"/></defs><use href="#note" fill="#ff0050" x=".8" y=".7"/><use href="#note" fill="#24f8ec" x="-1.6" y="-1.35"/><use href="#note" fill="white" x="-.4" y="-.4"/></svg>
@@ -309,7 +375,7 @@ window.cleanAnalytics = function(type, payload) {
 <footer>I'm here for a good time, not a long time.</footer>
 <details class="privacy">
  <summary>Privacy</summary>
- <p>I use Umami to count visits, social link clicks and taps on the creator code copy button. Umami processes your IP address and browser information to estimate visitor counts and approximate location. It also reports device type and the referring site when available. This page uses no tracking cookies and skips analytics when your browser signals Global Privacy Control or Do Not Track.</p>
+ <p>I use Umami to count visits, Damage Lab opens, social link clicks and taps on the creator code copy button. Umami processes your IP address and browser information to estimate visitor counts and approximate location. It also reports device type and the referring site when available. This page uses no tracking cookies and skips analytics when your browser signals Global Privacy Control or Do Not Track.</p>
 </details>
 </main>
 <script>
