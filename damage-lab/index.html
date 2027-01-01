@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#101318">
 <meta name="referrer" content="no-referrer">
 <title>ReyTheGr3at’s PUBG Damage Lab</title>
-<meta name="description" content="Compare damage, shots to knock and time to knock for 49 PUBG weapons across 13 hit zones. Change the range, helmet and vest to test your setup.">
+<meta name="description" content="Compare shots to knock across PUBG weapons and hit zones. Explore explosive effects, including Panzerfaust impact and backblast.">
 <link rel="canonical" href="https://reythegr3at.github.io/damage-lab/">
 <meta property="og:title" content="ReyTheGr3at’s PUBG Damage Lab">
 <meta property="og:type" content="website">
@@ -109,6 +109,52 @@ footer{padding-bottom:12px}
 .labPrivacy summary:after{font-size:inherit;margin-left:2px}
 .labPrivacy p{line-height:1.55;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 
+.navTiny{display:none}.xpBack{font-size:.88rem;font-weight:600;text-decoration:none}.xpBack:hover{text-decoration:underline}
+#xpPicks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#xpPicks button,.xpJumps button,.xpSlider button{display:flex;align-items:center;justify-content:center;background:#171d25;border:1px solid #394353;color:#d4dfe9;border-radius:10px;gap:12px;min-height:66px;font-weight:600}
+#xpPicks svg{width:37px;height:37px}
+#xpPicks button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:linear-gradient(110deg,#483720,#28231d);box-shadow:inset 0 -3px var(--gold)}
+#explosives button:hover{border-color:var(--gold);color:var(--gold)}
+.xpGrid,.xpFacts{display:grid;grid-template-columns:1.07fr 1fr;gap:16px;margin-top:16px}
+.xpGrid>*,.xpFacts>*{min-width:0}.xpGrid>div,.xpFacts{padding:22px 24px}
+.xpResult{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.xpTop{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
+.xpTop span,#xpScope,.xpFacts p:not(.kicker),.xpRefs p,#xpKey{color:var(--muted);font-size:.88rem;line-height:1.5}
+#xpBadge{font-size:.78rem;border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+.xpFeedback{padding:18px 0;border-block:1px solid var(--line)}
+#xpResult{display:block;letter-spacing:-.04em;font:700 clamp(1.65rem,3.3vw,2.6rem)/1.1 var(--num);color:var(--gold)}
+#xpDetail{margin-top:8px;line-height:1.45;color:#dfe7ee;min-height:2.9em}
+#xpLabel{font-weight:600}#xpValue{font:700 1.32rem var(--num);color:var(--cream)}
+.xpSlider{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:12px}
+.xpSlider button{font-size:1.4rem;min-height:42px;background:#222c37}
+#xpSlide{height:38px;touch-action:pan-y}
+.xpJumps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.xpJumps button{min-height:40px;font-size:.87rem;padding:4px;background:#10161d;border-radius:7px}
+.xpChart{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at center,#25303d,#121921 80%);position:relative;overflow:hidden}
+.xpChart:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#9db8d110 1px,transparent 1px),linear-gradient(90deg,#9db8d110 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+#xpVisual svg{width:100%;display:block;height:250px}#xpKey{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 17px;font-size:.82rem}
+#xpKey span:before{content:"";display:inline-block;border-radius:50%;background:var(--dot);width:9px;height:9px;margin-right:6px}
+.xpFacts{grid-template-columns:1fr 1.5fr;gap:22px}.xpFacts h3{margin:7px 0 4px}.xpFacts>div+div{border-left:1px solid var(--line);padding-left:22px}.xpFacts #xpNotes{color:#f4f6fa;font-size:1rem;margin-bottom:6px}
+#xpScope{margin:15px 3px} .xpRefs>div{padding:0 18px 17px}#xpLinks{margin-top:10px;display:flex;flex-wrap:wrap;gap:12px 20px;font-size:.89rem}#xpLinks a{padding:5px 0}
+@media(max-width:1060px){.bar{flex-wrap:wrap;gap:10px;padding-top:14px}.bar nav{order:3;width:100%;height:45px;justify-content:space-between;gap:4px}}
+@media(max-width:900px){.xpGrid{grid-template-columns:1fr}.xpFacts{grid-template-columns:1fr 1.3fr}.xpResult{gap:10px}#xpPicks button{gap:4px;flex-direction:column;padding:8px;font-size:.87rem}.xpChart #xpVisual svg{height:222px}}
+@media(max-width:560px){.xpGrid,.xpFacts{margin-top:10px;gap:10px}.xpGrid>div,.xpFacts{padding:14px}.xpFacts{grid-template-columns:1fr}.xpFacts>div+div{border:0;border-top:1px solid var(--line);padding:12px 0 0}.xpFeedback{padding:12px 0}#xpDetail{font-size:.9rem;min-height:0}.xpTop h2{font-size:1.11rem}#xpPicks{gap:5px}#xpPicks button{padding:6px 0;font-size:.77rem}#xpPicks svg{width:30px;height:30px}.xpJumps{gap:4px}.xpJumps button{font-size:.8rem}.xpBack{display:none}.bar nav a{font-size:.82rem}}
+@media(max-width:450px){.navTiny{display:inline}.navFull{display:none}.bar nav a{font-size:clamp(.75rem,3.65vw,.86rem)}#xpBadge{font-size:.72rem;padding:2px 5px}#xpChartTitle{font-size:1rem}.xpTop span{font-size:.8rem}.xpTop label{font-size:.88rem}.xpSlider{gap:8px}}
+
+#xpPicks{grid-template-columns:repeat(6,minmax(0,1fr))}
+#xpModes{display:grid;grid-template-columns:1fr 1fr;background:#10161d;padding:3px;border-radius:9px;gap:3px}
+#xpModes button{border-radius:7px;color:var(--muted);font-weight:600;min-height:39px}
+#xpModes button[aria-pressed=true]{background:#35404b;color:#fff0ca}
+@media(max-width:680px){
+ #xpPicks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #xpPicks button{flex-direction:row;min-height:50px;gap:5px;font-size:.86rem}
+ #xpPicks svg{width:27px;height:27px;flex-shrink:0}
+ .xpSlider{grid-template-columns:42px minmax(0,1fr) 42px}
+ #xpSlide{min-width:0;width:100%}
+}
+@media(max-width:385px){#xpPicks button{font-size:.8rem;gap:3px}#xpPicks svg{width:23px;height:23px}}
+@media(min-width:1061px) and (max-width:1150px){.bar nav{gap:1.05rem}.bar{gap:.9rem}}
+
 </style>
 <script>
 window.cleanAnalytics = function(type, payload) {
@@ -164,7 +210,7 @@ window.cleanAnalytics = function(type, payload) {
    <svg viewBox="0 0 48 46" width="45" aria-hidden="true"><path fill="#ffc452" d="M3 10l12 9 9-15 9 15 12-9-6 22H9zM10 35h28v4H10z"/><path fill="#14161b" d="M24 15l4 7-4 5-4-5z"/><path fill="#df6147" d="M15 42h18l-9 4z"/></svg>
    <span><b>REYTHEGR3AT’S</b><strong>PUBG <em>DAMAGE LAB</em></strong></span>
   </a>
-  <nav aria-label="Main"><a href="#lab">Calculator</a><a href="#rankings">Rankings</a><a href="#equipment">Equipment</a><a href="#notes">Sources</a></nav>
+  <nav aria-label="Main"><a href="#lab" aria-label="Calculator"><span class="navFull">Calculator</span><span class="navTiny">Calc</span></a><a href="#explosives" aria-label="Explosives"><span class="navFull">Explosives</span><span class="navTiny">Explosives</span></a><a href="#rankings" aria-label="Rankings"><span class="navFull">Rankings</span><span class="navTiny">Ranks</span></a><a href="#equipment" aria-label="Equipment"><span class="navFull">Equipment</span><span class="navTiny">Gear</span></a><a href="#notes" aria-label="Sources"><span class="navFull">Sources</span><span class="navTiny">Sources</span></a></nav>
   <div class="version"><strong>PATCH 44.2</strong><small><a href="/" class="backHome" aria-label="Back to ReyTheGr3at’s socials">← Socials</a></small></div>
  </div>
 </header>
@@ -207,6 +253,28 @@ window.cleanAnalytics = function(type, payload) {
  <details class="panel" id="falloff"><summary>Damage by distance<span id="maxRange"></span></summary><div class="inner" id="rangeTable"></div></details>
  <p class="fine" id="foot"></p>
 </section>
+<section hidden id="explosives" aria-labelledby="xpTitle">
+ <div class="head"><div><p class="kicker">BATTLE ROYALE &nbsp; / &nbsp; PC + CONSOLE</p><h1 id="xpTitle">Explosives &amp; fire</h1></div><a class="xpBack" href="#lab">Gun calculator ↗</a></div>
+ <div id="xpPicks" role="group" aria-label="Choose an item"><button type="button" id="xpPick0" aria-label="Frag Grenade" aria-pressed="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="rotate(23 24 25)"><path d="M16 13h17l5 11v9l-8 10H17L10 33v-9z" fill="currentColor" fill-opacity=".18"/><path d="M19 13V7h11v6M24 6h10l8 19M13 22h23M11 32h26M21 14l-3 16 3 12m7-28 3 16-3 12"/><circle cx="15" cy="8" r="4"/></g></svg><span>Frag</span></button><button type="button" id="xpPick1" aria-label="C4" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="12" width="38" height="29" rx="4" fill="currentColor" fill-opacity=".2"/><rect x="14" y="18" width="20" height="12" rx="2"/><path d="M19 12C11 2 35 1 29 12M10 13v27m28-27v27M18 24h3l2-3 2 6 2-3h3M17 35h4m5 0h4"/></svg><span>C4</span></button><button type="button" id="xpPick2" aria-label="Sticky Bomb" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="rotate(-22 24 24)"><rect x="7" y="12" width="34" height="28" rx="5" fill="currentColor" fill-opacity=".2"/><rect x="10" y="16" width="28" height="20" rx="3"/><path d="M13 16v20m22-20v20M19 12V8h9v4"/><circle cx="24" cy="26" r="6"/><path d="M24 22v4l2 1"/></g></svg><span>Sticky</span></button><button type="button" id="xpPick3" aria-label="Blue Zone Grenade" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke-dasharray="3 4"/><circle cx="24" cy="24" r="14" fill="currentColor" fill-opacity=".18"/><path d="m26 13-9 13h6l-2 9 10-14h-7z" fill="currentColor"/></svg><span>BZ</span></button><button type="button" id="xpPick4" aria-label="Molotov Cocktail" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 41C1 28 22 22 19 5c8 4 13 12 12 19 3-2 5-5 5-8 11 21-1 27-11 28z" fill="currentColor" fill-opacity=".18"/><path d="M20 43c-7-8 3-11 4-18 7 9 10 13 4 18z" fill="currentColor"/></svg><span>Molotov</span></button><button type="button" id="xpPick5" aria-label="Panzerfaust" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="rotate(-42 24 24)"><path d="M3 19h4v10H3zM7 21h20v6H7zM27 21l6-5h6l7 8-7 8h-6l-6-5z" fill="currentColor" fill-opacity=".18"/><path d="M15 21v-7h4v7M17 27v5h4v-5M10 21v6M33 16v16M39 16v16"/></g></svg><span>Panzer</span></button></div>
+ <div class="xpGrid">
+  <div class="panel xpResult">
+   <div class="xpTop"><h2 id="xpName"></h2><span id="xpBadge"></span></div>
+   <div id="xpModes" role="group" aria-label="Panzerfaust damage zone" hidden><button type="button" id="xpImpact" aria-pressed="true">Impact</button><button type="button" id="xpBackblast" aria-pressed="false">Backblast</button></div>
+   <div class="xpFeedback" role="status"><strong id="xpResult"></strong><p id="xpDetail"></p></div>
+   <div class="xpTop"><label for="xpSlide" id="xpLabel"></label><output id="xpValue" for="xpSlide"></output></div>
+   <div class="xpSlider"><button id="xpLess" aria-label="Decrease">−</button><input id="xpSlide" type="range" value="2" min="0" max="12" step=".1"><button id="xpMore" aria-label="Increase">+</button></div>
+   <div class="xpJumps"><button id="xpNear"></button><button id="xpMiddle"></button><button id="xpFar"></button></div>
+  </div>
+  <div class="panel xpChart">
+   <div class="xpTop"><h2 id="xpChartTitle"></h2><span id="xpUnit"></span></div>
+   <div id="xpVisual" aria-hidden="true"></div><p id="xpKey"></p>
+  </div>
+ </div>
+ <div class="panel xpFacts"><div><p class="kicker">IN GAME</p><h3 id="xpDamage"></h3><p id="xpRange"></p></div><div><p id="xpNotes"></p><p id="xpLimits"></p></div></div>
+ <p id="xpScope"></p>
+ <details class="panel xpRefs"><summary>Data &amp; sources</summary><div><p id="xpMethod"></p><div id="xpLinks"></div></div></details>
+</section>
+
 <section id="rankings" hidden>
  <div class="head"><div><p class="kicker">WEAPON DATABASE &nbsp; / &nbsp; 49 WEAPONS</p><h1>Weapon rankings</h1></div></div>
  <div class="panel block"><div id="rankInfo"></div><div class="flex filters"><input type="search" id="search" placeholder="Search weapons" aria-label="Search weapons"><div class="selectbox"><select id="family" aria-label="Weapon type"><option value="">All classes</option></select></div><div class="selectbox"><select id="order" aria-label="Sort by"><option value="base">Base damage</option><option value="first">Hit damage</option><option value="shots">Fewest shots</option><option value="time">Fastest knock</option><option value="name">Weapon name</option></select></div></div>
@@ -240,7 +308,7 @@ window.cleanAnalytics = function(type, payload) {
  </div>
 </section>
 <footer><b>REYTHEGR3AT</b><span>Unofficial PUBG fan tool</span><a href="#notes">Method &amp; sources</a></footer>
-<details class="labPrivacy"><summary>Privacy</summary><p>I use Umami to count visits and the first time you use the calculator on each page load. Your weapon choices, search terms and results stay in your browser. Umami processes your IP address and browser information to estimate visits, approximate location, device type and referring site. This page uses no tracking cookies. Global Privacy Control or Do Not Track switches analytics off.</p></details>
+<details class="labPrivacy"><summary>Privacy</summary><p>I use Umami to count visits and the first time you use the calculator or Explosives tab on each page load. Your weapon choices, search terms and results stay in your browser. Umami processes your IP address and browser information to estimate visits, approximate location, device type and referring site. This page uses no tracking cookies. Global Privacy Control or Do Not Track switches analytics off.</p></details>
 </main>
 <dialog id="breakdown" aria-labelledby="logTitle"><div class="title"><h2 id="logTitle">Shot by shot</h2><button class="plain" id="close" autofocus>Close</button></div><div id="log"></div></dialog>
 <div id="toast" role="status" hidden></div>
@@ -369,8 +437,8 @@ function table(head,rows){return `<div class="scroll" tabindex="0" role="region"
 function on(id,type,fn){el(id).addEventListener(type,fn)}
 function toast(msg){el('toast').textContent=msg;el('toast').hidden=false;clearTimeout(copyTimer);copyTimer=setTimeout(()=>el('toast').hidden=true,2600)}
 function route(){
- const page=['lab','rankings','equipment','notes'].find(p=>'#'+p===location.hash)||'lab';
- for(const key of ['lab','rankings','equipment','notes'])el(key).hidden=key!==page;
+ const page=['lab','explosives','rankings','equipment','notes'].find(p=>'#'+p===location.hash)||'lab';
+ for(const key of ['lab','explosives','rankings','equipment','notes'])el(key).hidden=key!==page;
  for(const link of document.querySelectorAll('nav a')){if(link.hash==='#'+page)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
  if(page==='rankings')rank();
  window.scrollTo(0,0);
@@ -582,6 +650,112 @@ for(let id of ['family','order','search'])on(id,'input',rank);
 for(let a of document.querySelectorAll('a[href^="https:"]')){a.target='_blank';a.rel='noopener noreferrer'}
 window.addEventListener('hashchange',route);draw();route()
 })();
+
+;(()=>{
+function addPanzer(){
+ const find=id=>document.getElementById('xp'+id), set=(id,text)=>find(id).textContent=text;
+ const slider=find('Slide'),buttons=['Near','Middle','Far'],tabs=['Impact','Backblast'];
+ let rear=false;
+ function mode(back){
+  rear=back;
+  tabs.forEach((id,i)=>find(id).setAttribute('aria-pressed',String(i===Number(rear))));
+  set('ChartTitle',rear?'Backblast':'Impact radius');
+  set('Unit',rear?'Behind the player':'Top view · meters');
+  set('Label',rear?'Distance behind player':'Distance from impact');
+  const edge=rear?3:6;
+  slider.max=edge+1;slider.step=.1;
+  [rear?'Player':'Impact',edge/2+' m',edge+' m edge'].forEach((s,i)=>set(buttons[i],s));
+  draw(rear?1.5:3);
+ }
+ function draw(v){
+  const r=rear?3:6,endpoint=+slider.max;
+  v=Math.max(0,Math.min(endpoint,Math.round(v*10)/10));slider.value=v;
+  slider.style.setProperty('--pos',100*v/endpoint+'%');
+  const val=v.toFixed(1)+' m',tint=v<r?'#ff887e':v===r?'#ffc355':'#71dabe';
+  slider.setAttribute('aria-valuetext',val);set('Value',val);
+  find('Less').disabled=v===0;find('More').disabled=v===endpoint;
+  set('Result',v===r?'At the '+r+' m edge':v<r?(rear?'In the backblast zone':'In the impact radius'):(rear?'Beyond the backblast':'Beyond the impact radius'));
+  find('Result').style.color=tint;
+  set('Detail',rear?'Measures straight behind the player who fired. The impact explosion is separate.':'Measures from where the projectile explodes. Exact damage at this distance is unconfirmed.');
+  let x,shape;
+  if(rear){
+   x=284-v*57;
+   shape='<rect x="56" y="97" width="228" height="58" rx="7" fill="#2a3c46"/><rect x="113" y="97" width="171" height="58" rx="7" fill="#a74439"/><path d="M113 81V167" stroke="#ffc355" stroke-width="2" stroke-dasharray="4 3"/><path d="M265 126H310m-10-9 10 9-10 9" stroke="#fff" stroke-width="3" fill="none"/><circle cx="284" cy="126" r="10" fill="#111b24" stroke="#fff"/><text y="188" fill="#f7dcaa" font-size="13"><tspan x="56">4 m</tspan><tspan x="113">3 m</tspan><tspan x="170">2 m</tspan><tspan x="227">1 m</tspan><tspan x="284">0 m</tspan></text><text x="198" y="218" fill="#f0bfaa" font-size="12">BEHIND PLAYER</text>';
+  }else{
+   x=170+v*17;
+   shape='<g transform="translate(170 126)"><circle r="115" fill="none" stroke="#54687a" stroke-dasharray="1 9.03" stroke-width="5"/><path d="M-155 0H155M0 -119V119" stroke="#7d93a7" stroke-dasharray="3 5"/><circle r="102" fill="#ff765c" fill-opacity=".17" stroke="#ffc355" stroke-width="2" stroke-dasharray="6 4"/><circle r="6" fill="#ffc355" stroke="#ffe9c1"/><path d="M0 0H'+(x-170)+'" stroke="#fff" stroke-width="2"/></g>';
+  }
+  find('Visual').innerHTML='<svg viewBox="0 0 340 248" text-anchor="middle" font-weight="600">'+shape+'<g transform="translate('+x+' 126)"><path d="M0 0V-31" stroke="white"/><rect x="-32" y="-54" width="64" height="24" rx="5" fill="white"/><text y="-37" font-size="14" fill="#14191d">'+val+'</text><circle r="10" fill="#10151c" stroke="#fff" stroke-width="2"/><circle r="5" fill="'+tint+'"/></g></svg>';
+  find('Key').innerHTML='<span style="--dot:#ff887e">'+(rear?'3 m behind shooter':'6 m impact radius')+'</span><span style="--dot:#fff">Target</span>';
+ }
+ tabs.forEach((id,i)=>find(id).addEventListener('click',()=>mode(i===1)));
+ return {mode,draw,stop:i=>[0,rear?1.5:3,rear?3:6][i]};
+}
+
+;(function explosives(data){
+ const el=id=>document.getElementById('xp'+id),put=(id,v)=>el(id).textContent=v;
+ const range=el('Slide'),gold='#ffc355',red='#ff887e',green='#71dabe',blue='#6ad1ff';
+ const keys=['Near','Middle','Far'];
+ let item,landmarks;const panzer=addPanzer();
+ const button=i=>el('Pick'+i);
+ const title=url=>url.includes('1584075649')?'Update 6.3':url.includes('news/9273')?'Update 38.1':url.includes('1582791572')?'Update 6.2':url.includes('1592355749')?'Update 7.3':url.includes('1579677057')?'Update 6.1':url.includes('9087')?'Update 37.2':url.includes('1725')?'Update 15.2':url.includes('1720')?'Update 13.2':url.includes('9466')?'Update 39.1':url.includes('11419')?'Update 44.2':url.includes('/gear/')?'PUBG Almanac • Gear':url.includes('/patches/')?'PUBG Almanac • Builds':url.includes('/mechanics/')?'PUBG Almanac • Mechanics':'PUBG Database • Changes';
+ function select(i){
+  item=data.items[i];
+  data.items.forEach((_,k)=>button(k).setAttribute('aria-pressed',String(k===i)));
+  const blast=!!item.centerHP,zone=item.id==='bz';
+  range.max=blast?Math.ceil(item.radiusM*1.2):5;range.step=blast ? .1 : 1;
+  landmarks=blast?[0,item.hundredHPM,item.radiusM]:[1,3,5];
+  keys.forEach((k,n)=>put(k,blast?['Center','≈ '+item.hundredHPM+' m',item.radiusM+' m edge'][n]:landmarks[n]+' s'));
+  put('Name',item.name);put('Badge',item.confidence);
+  put('ChartTitle',blast?'Blast radius':'Exposure time');
+  put('Unit',blast?'Top view • meters':zone?'One zone':'Extra fire damage');
+  put('Label',blast?'Distance from center':zone?'Seconds inside the zone':'Seconds in the flames');
+  put('Damage',item.damage);put('Range',item.range);put('Notes',item.notes);put('Limits',item.limitation);
+  put('Method',data.method+' All results apply to the game. Only the selected effect is shown. Source links open online.');
+  el('Links').innerHTML=[...new Set([...item.sources,...data.sources])].map(url=>'<a href="'+url.replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">'+title(url)+' ↗</a>').join('');
+  el('Modes').hidden=item.id!=='panzer';
+  if(item.id==='panzer')panzer.mode(false);else update(blast?Math.min(2,item.hundredHPM):3);
+ }
+ function update(v){
+  if(item.id==='panzer'){panzer.draw(v);return}
+  const blast=!!item.centerHP,zone=item.id==='bz',max=+range.max;
+  v=Math.max(0,Math.min(max,Math.round(v*10)/10));range.value=v;
+  range.style.setProperty('--pos',v/max*100+'%');
+  const val=(blast?v.toFixed(1):v)+(blast?' m':' s');
+  put('Value',val);range.setAttribute('aria-valuetext',val);
+  el('Less').disabled=v===0;el('More').disabled=v===max;
+  let color,result,detail,svg='',legend;
+  if(blast){
+   let a=item.hundredHPM,r=item.radiusM;
+   if(v===0){color=red;result=item.centerHP.toLocaleString('en-US')+' raw damage';detail='At the blast center. A full-health player can lose up to 100 HP.'}
+   else if(v===a||v===r){color=gold;result=v===a?'Near 100 damage':'At the outer edge';detail='This boundary is approximate. Actual damage may fall on either side.'}
+   else if(v<a){color=red;result='100+ raw damage';detail='Inside the estimated 100 HP radius for an unarmored player in the open.'}
+   else if(v<r){color=gold;result='Under 100 damage';detail='Within the outer blast band. No exact damage value is available at this distance.'}
+   else{color=green;result='Outside the blast';detail='Beyond the estimated '+r+' m radius on level ground.'}
+   const inner=104*a/r,x=170+104*v/r;
+   svg='<g transform="translate(170 124)"><circle r="115" fill="none" stroke="#54687a" stroke-dasharray="1 9.03" stroke-width="5"/><path d="M-155 0H155M0 -119V119" stroke="#7d93a7" stroke-dasharray="3 5"/><circle r="104" fill="'+gold+'" fill-opacity=".1" stroke="'+gold+'" stroke-dasharray="5 3"/><circle r="'+inner+'" fill="'+red+'" fill-opacity=".29" stroke="'+red+'" stroke-width="1.5"/><circle r="5" stroke="#fff" fill="#17212c"/><path d="M0 0H'+(x-170)+'" stroke="#fff" stroke-width="2"/></g><g transform="translate('+x+' 124)"><path d="M0 0v-30" stroke="#fff"/><rect x="-32" y="-53" width="64" height="24" rx="5" fill="#f4f6fa"/><text y="-36" text-anchor="middle" fill="#10151c" font-size="14" font-weight="700">'+val+'</text><circle r="10" fill="#10151c" stroke="white" stroke-width="2"/><circle r="5" fill="'+color+'"/></g>';
+   legend=[[red,'100+ HP ≈ '+a+' m'],[gold,'Blast edge '+r+' m'],['#fff','Player']];
+  }else{
+   color=zone?blue:gold;result=(zone?'':'+')+v*(zone?item.dps:item.extraDps)+' HP damage';
+   detail=zone?'Estimate for one grenade with no Jammer Pack, healing or other zone damage.':'Extra damage from direct contact only. The separate burn effect can add more.';
+   for(let i=1;i<=5;i++){
+    const x=42+(i-1)*64,h=31*i;
+    svg+='<g transform="translate('+x+' 0)"><rect x="-22" y="'+(201-h)+'" width="44" height="'+h+'" rx="4" fill="'+color+'" fill-opacity="'+(i<=v ? .75 : .1)+'" stroke="'+color+'"/><text y="'+(191-h)+'" fill="'+(i<=v?color:'#a2afbe')+'">'+(i*10)+'</text><text y="224" fill="#d9e5ef">'+i+' s</text></g>';
+   }
+   legend=[[color,zone?'HP lost over time':'Extra HP lost over time']];
+  }
+  put('Result',result);el('Result').style.color=color;put('Detail',detail);
+  el('Visual').innerHTML='<svg viewBox="0 0 340 248" font-size="15" font-weight="600" text-anchor="middle">'+svg+'</svg>';
+  el('Key').innerHTML=legend.map(([c,s])=>'<span style="--dot:'+c+'">'+s+'</span>').join('');
+ }
+ data.items.forEach((_,i)=>button(i).addEventListener('click',()=>select(i)));
+ keys.forEach((k,i)=>el(k).addEventListener('click',()=>update(item.id==='panzer'?panzer.stop(i):landmarks[i])));
+ range.addEventListener('input',()=>update(+range.value));
+ el('Less').addEventListener('click',()=>update(+range.value-Number(range.step)));
+ el('More').addEventListener('click',()=>update(+range.value+Number(range.step)));
+ put('Scope',data.scope);select(0);
+}
+)({"patch":"44.2","asOf":"2026-12-31","scope":"Battle Royale · PC and console. Frag, C4 and Sticky Bomb estimates use community PC data through 44.1. Panzerfaust distances come from PUBG patch notes. Xbox damage is untested.","method":"Frag, C4 and Sticky Bomb ranges use a player in the open without armor. The Panzerfaust shows the documented impact and backblast zones only. Cover and terrain may change actual HP loss.","sources":["https://www.pubg.com/en/news/11419","https://pubg.gs/changelog/","https://pubg.innerpulse.net/patches/","https://pubg.innerpulse.net/gear/"],"items":[{"id":"frag","name":"Frag Grenade","damage":"500 raw damage at center","range":"100+ damage within about 3.4 m. Blast reaches 10 m.","centerHP":500,"radiusM":10,"hundredHPM":3.4,"notes":"Going prone cuts damage by 20%. Vests reduce damage at their usual bullet protection rate without losing durability.","confidence":"Community estimate","limitation":"Armor, stance and cover can change the result. Downed players have separate rules.","sources":["https://pubg.innerpulse.net/gear/","https://store.steampowered.com/news/posts/?appids=578080&enddate=1582791572&feed=steam_community_announcements","https://pubg.com/en/news/1725?category=patch_notes"]},{"id":"c4","name":"C4","damage":"1,337 raw damage at center","range":"100+ damage within about 10 m. Blast reaches 25 m.","centerHP":1337,"radiusM":25,"hundredHPM":10,"notes":"The blast can reach players behind walls. Update 37.2 reduced damage at a distance.","confidence":"Community estimate","limitation":"These distances assume level ground. A player on another floor may take different damage.","sources":["https://pubg.innerpulse.net/gear/","https://pubg.com/en/news/9087","https://store.steampowered.com/news/posts/?appids=578080&enddate=1592355749&feed=steam_community_announcements"]},{"id":"sticky","name":"Sticky Bomb","damage":"300 raw damage at center","range":"100+ damage within about 2.6 m. Blast reaches 4 m.","centerHP":300,"radiusM":4,"hundredHPM":2.6,"notes":"On Karakin, Sticky Bombs also open designated breach points.","confidence":"Community estimate","limitation":"Karakin wall destruction and player damage follow separate rules. The effect of cover on player HP is unverified.","sources":["https://pubg.innerpulse.net/gear/","https://store.steampowered.com/news/posts/?appids=578080&enddate=1579677057&feed=steam_community_announcements"]},{"id":"bz","name":"Blue Zone Grenade","damage":"10 HP per second inside","range":"10 m maximum radius. Holds for 5 seconds, then shrinks for 5 seconds.","radiusM":10,"dps":10,"notes":"Overlapping grenades stack. The match Blue Zone can damage you at the same time.","confidence":"Official patch notes","limitation":"Total damage depends on time inside the zone and available protection. The BZ Grenade Launcher has different stats.","sources":["https://www.pubg.com/en/news/1720","https://pubg.com/en/news/9466"]},{"id":"molotov","name":"Molotov Cocktail","damage":"+10 HP per second in flames","range":"Spreading ground fire","extraDps":10,"notes":"Standing in the flames adds direct damage on top of any ongoing burn. Burning can continue after leaving the fire.","confidence":"Official patch notes","limitation":"The displayed rate covers only the extra damage from standing in fire. Spread and exposure time vary.","sources":["https://store.steampowered.com/news/posts/?appids=578080&enddate=1582791572&feed=steam_community_announcements","https://pubg.innerpulse.net/mechanics/","https://pubg.innerpulse.net/gear/"]},{"id":"panzer","name":"Panzerfaust","confidence":"PUBG patch notes","damage":"6 m impact radius","range":"Backblast extends 3 m behind the player who fires.","notes":"The impact can damage players through thin cover. Players in vehicles take 20% less impact damage. This reduction excludes backblast.","limitation":"These are effect distances. The available data does not establish a guaranteed knock distance or exact HP loss.","sources":["https://store.steampowered.com/news/posts/?appids=578080&enddate=1584075649&feed=steam_community_announcements","https://pubg.com/en/news/9273"]}]});})();
 </script>
 <script>
 // One anonymous engagement event per page load, even if a visitor tries many combinations.
@@ -594,7 +768,7 @@ window.addEventListener('hashchange',route);draw();route()
   try{Promise.resolve(window.umami.track('Damage Lab used')).catch(()=>{});}catch{}
  };
  function engage(event){
-  if(!event.isTrusted || !event.target.closest('#lab .controls, #lab #gunExtra, #lab #armor, #lab #tags, #lab #metric, #openlog, #mobileResult, #refTable button, #rangeTable button, #ranklist button'))return;
+  if(!event.isTrusted || !event.target.closest('#explosives button, #xpSlide, #lab .controls, #lab #gunExtra, #lab #armor, #lab #tags, #lab #metric, #openlog, #mobileResult, #refTable button, #rangeTable button, #ranklist button'))return;
   if(event.type==='click'&&!event.target.closest('button'))return;
   engaged=true;
   document.removeEventListener('change',engage);
