@@ -50,14 +50,21 @@ nav [aria-pressed=true] small{color:#99f6d1}
 #terrain{display:block;filter:brightness(.93) saturate(.92)}
 .gridlines{background-image:linear-gradient(to right,#f1f6fa29 1px,transparent 1px),linear-gradient(to bottom,#f1f6fa29 1px,transparent 1px);background-size:var(--unit) var(--unit)}
 #markers{z-index:2}
-.pin{pointer-events:auto;position:absolute;border-radius:50%;width:29px;height:29px;transform:translate(-50%,-50%);background:#ffcd69;border:2px solid #372506;color:#201604;box-shadow:0 0 0 1px #fff9,0 2px 7px #000a;font:800 13px/1 "Segoe UI",sans-serif;display:grid;place-items:center;font-variant-numeric:tabular-nums;touch-action:none}
-.pin:after{content:"";position:absolute;inset:-4px;border-radius:50%}
-.pin.trailer,.dot.trailer{background:var(--a);border-color:#133931}
-.pin.multi,.dot.multi{background:#10292d;color:#fff;border-color:#aaffef;box-shadow:0 0 0 2px #153539,0 0 0 4px #b5ffeb85}
-.pin.multi{width:32px;height:32px}
-.pin.active{z-index:3;color:#fff;background:#ac2028;border-color:#fff;outline:2px solid #ed403e;outline-offset:2px;box-shadow:0 0 0 9px #e427234f,0 3px 10px #000}
-.pin:focus-visible{z-index:4;outline:3px solid #fff;outline-offset:4px}
-@media(hover:hover){.pin:hover{z-index:4;filter:brightness(1.18);transform:translate(-50%,-50%) scale(1.12)}nav button:hover,.entry:hover,#share:hover,#focusPin:hover{border-color:var(--a);filter:brightness(1.14)}}
+.pin{--ink:#201604;--fill:#ffcd69;--edge:#372506;--lift:-7px;pointer-events:auto;position:absolute;width:var(--hit);height:var(--hit);border-radius:50%;transform:translate(-50%,calc(-50% + var(--lift)));touch-action:none;-webkit-tap-highlight-color:transparent}
+.pin.below{--lift:7px}
+.pin span,.pin:not(.multi)::after{position:absolute;left:50%;top:50%;pointer-events:none}
+.pin span{display:grid;place-items:center;transform:translate(-50%,calc(-50% + var(--lift)));width:var(--badge);height:calc(var(--badge) - 5px);border-radius:6px;background:var(--fill);border:1px solid var(--edge);box-shadow:0 1px 3px #0009;color:var(--ink);font:800 var(--numeral)/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.pin:not(.multi)::after{content:"";transform:translate(-50%,calc(-50% - var(--lift)));width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:2px solid var(--fill);box-shadow:0 0 0 1px #15170f,inset 0 0 0 1px #15170f88}
+.pin.trailer{--fill:var(--a);--edge:#133931}
+.dot.trailer{background:var(--a);border-color:#133931}
+.pin.multi{--lift:0px;--fill:#10292d;--ink:white;--edge:#aaffef}
+.pin.multi span,.dot.multi{border-radius:50%;background:#10292d;color:#fff;border-color:#aaffef;box-shadow:0 0 0 1px #153539,0 0 0 3px #b5ffeb80}
+.pin.multi span{width:calc(var(--badge) + 1px);height:calc(var(--badge) + 1px);border-width:2px}
+.pin.active{--fill:#b51924;--edge:#fff;--ink:#fff;z-index:3}
+.pin.active::after{width:10px;height:10px;border-color:white;box-shadow:0 0 0 2px #c71a27,0 0 0 3px #341413aa}
+.pin:focus-visible{z-index:4;outline:none}
+.pin:focus-visible span{outline:2px solid white;outline-offset:1px}
+@media(hover:hover){.pin:hover{z-index:4;filter:brightness(1.16)}nav button:hover,.entry:hover,#share:hover,#focusPin:hover{border-color:var(--a);filter:brightness(1.14)}}
 #north,.scale,.zoom{position:absolute;color:white;display:grid;justify-items:center;background:#09141bd9;border:1px solid #b9c8da4d;box-shadow:0 3px 13px #0003;border-radius:9px}
 #north,.scale{pointer-events:none}
 #north{top:10px;left:10px;font-size:.76rem;padding:5px 9px;gap:2px}
@@ -107,7 +114,6 @@ footer{margin:24px 0;padding:18px 0;border-top:1px solid var(--line);color:var(-
  .legend{padding:10px 12px;gap:12px}.legend span{gap:5px}
  .maptitle{padding:6px 12px}.maptitle h2{font-size:1.2rem}
  #entries{max-height:285px}#location{font-size:1.32rem}
- .pin{font-size:12px;width:26px;height:26px}.pin.multi{width:28px;height:28px}
  .zoom{right:7px;bottom:7px}.zoom button{width:36px;height:36px}.scale{left:7px;bottom:7px}
  #north{top:7px;left:7px;padding:4px 7px}.key{margin-top:11px;padding-top:11px}.act{margin-top:12px}
 }
@@ -169,7 +175,7 @@ window.cleanAnalytics = function(type, payload) {
   </section>
  </aside>
  </div>
- <p id="tips">Tap a pin or pick a location from the list. Drag to pan. Pinch, scroll or use + and − to zoom. Arrow keys move the map.</p>
+ <p id="tips">The open ring marks the spot. Tap a pin or pick a location from the list. Drag to pan. Pinch, scroll or use + and − to zoom. Arrow keys move the map.</p>
  <div class="notes"><p id="notes"></p><p>Approximate destinations from community maps and PC matches. Key spawns vary. Older terrain and place names may differ from your match. Xbox locations haven’t been checked in game.</p></div>
  <details><summary>Sources and map credits</summary><div id="refs"></div><p>Map artwork © KRAFTON, Inc. Secret room positions cross-checked with BROGGUA. The numbered markers in this guide use local IDs. Locations are estimates and the list may be incomplete.</p></details>
  <details><summary>Privacy</summary><p>I use Umami to count visits. It processes your IP address and browser information to estimate visits, approximate location, device type and the referring site. Your searches and selected locations stay in your browser. This page uses no tracking cookies and skips analytics when Global Privacy Control or Do Not Track is on.</p></details>
@@ -194,6 +200,11 @@ function keep(){x=clamp(x,1-z,0);y=clamp(y,1-z,0)}
 function transform(){
  keep();plane.style.width=plane.style.height=(100*z)+'%';plane.style.left=x*100+'%';plane.style.top=y*100+'%';
  $('mag').textContent=+z.toFixed(1)+'×';$('minus').disabled=z<=1;$('plus').disabled=z>=28;
+ // Keep taps as large as the spacing allows while the printed IDs shrink.
+ const shrink=Math.min(1,Math.log(z)/Math.log(6));
+ layer.style.setProperty('--hit',size<500?'34px':'38px');
+ layer.style.setProperty('--badge',Math.round(22-4*shrink)+'px');
+ layer.style.setProperty('--numeral',(12-2*shrink).toFixed(1)+'px');
  const ppm=z*size/(m.km*1000);
  const scale=[1000,500,200,100,50,20,10,5].find(n=>n*ppm<=95)||5;
  $('scale').style.width=(scale*ppm)+'px';$('scaleText').textContent=scale===1000?'1 km':scale+' m';
@@ -202,7 +213,7 @@ function cluster(pins){
  const groups=[];const gap=size<500?34:39;
  for(const p of pins){
   const a=(x+p.x*z)*size,b=(y+p.y*z)*size;
-  if(a<-18||a>size+18||b<-18||b>size+18)continue;
+  if(a<0||a>size||b<0||b>size)continue;
   let g={a,b,pins:[p]},j;
   while((j=groups.findIndex(h=>Math.hypot(h.a-g.a,h.b-g.b)<gap))!==-1){
    const h=groups.splice(j,1)[0],n=g.pins.length,k=h.pins.length;
@@ -218,7 +229,11 @@ function render(){
  for(const g of cluster(shown)){
   const many=g.pins.length>1,p=g.pins[0],isActive=g.pins.includes(active);
   const title=many?'Zoom to '+g.pins.length+' locations':p.n+'. '+p.label+' • '+p.type;
-  const el=btn(many?g.pins.length:pad(p.n),title,'pin'+(many?' multi':p.type==='Pillar trailer'?' trailer':'')+(!many&&isActive?' active':''));
+  const el=btn('',title,'pin'+(many?' multi':p.type==='Pillar trailer'?' trailer':'')+(!many&&isActive?' active':''));
+  const badge=document.createElement('span');
+  badge.textContent=many?g.pins.length:pad(p.n);
+  el.appendChild(badge);
+  if(!many&&g.b<26)el.className+=' below';
   el.style.left=(g.a/size*100)+'%';el.style.top=(g.b/size*100)+'%';
   if(!many){el.dataset.pin=p.n;el.setAttribute('aria-pressed',String(isActive))}
   el.onclick=ev=>{
