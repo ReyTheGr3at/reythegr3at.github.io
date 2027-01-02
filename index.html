@@ -135,7 +135,37 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}
  .secretFeature:active{transform:scale(.985)}
 }
 @media(forced-colors:active){.secretFeature svg{display:none}.secretFeature{border:2px solid LinkText;padding:1rem}.secretFeature:after{content:"PUBG Secret Locations →";font-weight:700}}
-.secretFeature+.code{margin-top:0}#status+nav{margin-top:clamp(13px,1.9vh,20px)}
+.secretFeature+.code{margin-top:0}
+.code+nav{margin-top:clamp(13px,1.9vh,20px)}
+.code{display:block;padding:0;scroll-margin-block:12px;--inset:clamp(14px,4vw,20px)}
+.code summary{display:flex;align-items:center;gap:clamp(8px,3vw,15px);list-style:none;cursor:pointer;padding:15px var(--inset);border-radius:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.code summary::-webkit-details-marker{display:none}
+.code summary:focus-visible{outline:3px solid #fff1bd;outline-offset:3px}
+.codeName{line-height:1.3}
+.codeName .kicker{display:block;margin-bottom:3px}
+.code:not([open]) #code{user-select:none}
+.guideToggle,.actions a{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;background:linear-gradient(114deg,#ffe7ae,#e8c179);color:#221a0f;font-size:.92rem;font-weight:700;line-height:1.25;min-height:44px}
+.guideToggle{margin-left:auto;padding:9px 13px}
+.guideToggle svg,.actions svg{flex:none}
+.code:not([open]) .guideToggle span+span,.code[open] .guideToggle span:first-child{display:none}
+.code[open] .guideToggle svg{transform:rotate(180deg)}
+.code[open] .guideToggle{background:#ffffff09;color:var(--gold);border:1px solid #745d39}
+.guide{margin:0 var(--inset);border-top:1px solid #745d3999;padding:18px 0}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:steps;display:grid;gap:15px}
+.guide li{counter-increment:steps;display:flex;gap:11px}
+.guide li::before{content:counter(steps);flex:none;display:grid;place-items:center;width:25px;height:25px;border:1px solid #745d39;border-radius:50%;font-size:.87rem;font-weight:700;color:var(--gold);background:#f2d2940c}
+.guide b{font-size:1.04rem;line-height:1.5}
+.guide li p{margin-top:3px;font-size:.95rem;color:#e0dbd1;line-height:1.45}
+.guide strong{color:#ffdfa4;font-weight:650}
+.actions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:19px}
+.actions button,.actions a{padding:11px 5px;min-height:47px;min-width:0}
+.actions button{margin:0;background:#1c1913;color:var(--gold);border-color:#b9955d}
+.supportNote{font-size:.83rem;line-height:1.45;color:#cec6b8;margin-top:13px}
+@media(hover:hover){.code summary:hover .guideToggle,.actions a:hover{filter:brightness(1.12)}}
+@media(max-width:410px){.guideToggle{padding:8px;gap:2px;font-size:.84rem}.code summary{gap:9px}.code .kicker{letter-spacing:.04em;font-size:.71rem}.actions{gap:8px}.actions a,.actions button{font-size:.86rem;gap:4px}}
+@media(max-width:358px){.code .helmet{display:none}.code summary{gap:5px}.guide li{gap:8px}.actions{grid-template-columns:1fr 1.3fr}.actions svg{display:none}.actions button.ok .check{display:none}}
+@media(max-width:305px){.code summary{flex-wrap:wrap}.actions{grid-template-columns:1fr}}
+@media(forced-colors:active){.guideToggle,.actions a{border:1px solid LinkText}}
 </style>
 <script>
 window.cleanAnalytics = function(type, payload) {
@@ -398,19 +428,33 @@ window.cleanAnalytics = function(type, payload) {
 <rect x="1" y="1" width="458" height="102" rx="15" fill="none" stroke="url(#slEdge)" stroke-width="1.8"/>
 </svg>
 </a>
-<section class="code" aria-label="PUBG creator code">
- <svg class="helmet" aria-hidden="true" viewBox="0 0 60 54" fill="currentColor">
+<details class="code" id="creator-code">
+ <summary>
+  <svg class="helmet" aria-hidden="true" viewBox="0 0 60 54" fill="currentColor">
   <path d="M6 30v-5C6 12 16 4 29 4c12 0 22 7 24 19l-26-4-2-4-8-1-4 4-1 10z"/>
   <path fill-rule="evenodd" d="m7 31 7-2 2-10 3-2 5 1 2 4 27 4 3 3-1 12-4 2-28-4-1 9-7 2L5 40zM27 26l-.7 8.5L51 38v-8zM18 23a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 0 0-5.2 0z"/>
   <path d="m27 42 22 3-1 5-15-2z"/>
  </svg>
- <div><p class="kicker">PUBG creator code</p><strong id="code">ReyTheGr3at</strong></div>
- <button id="copy" type="button" aria-label="Copy PUBG creator code ReyTheGr3at" data-umami-event="Copy creator code">
+  <span class="codeName"><span class="kicker">PUBG creator code</span><strong id="code">ReyTheGr3at</strong></span>
+  <span class="guideToggle"><span>How to use</span><span>Close</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.25"><path d="m5 8 5 5 5-5"/></svg></span>
+ </summary>
+ <div class="guide">
+  <ol>
+   <li><div><b>Sign in to KRAFTON</b><p>Copy my code, then tap <strong>Open KRAFTON</strong> below. Sign in or create a free account.</p></div></li>
+   <li><div><b>Link your PUBG account</b><p>Already linked? Skip to step 3. Otherwise, go to <strong>Connections</strong>. Under <strong>Not Connected</strong>, choose Xbox, PlayStation, Steam or Epic Games. Tap <strong>Link Now</strong> and sign in to that account.</p></div></li>
+   <li><div><b>Save my code</b><p>In <strong>Creator Program → Support</strong>, enter <strong>ReyTheGr3at</strong> if the field is blank and tap <strong>Save</strong>. Check <strong>Support History</strong> to confirm. Support lasts 180 days.</p></div></li>
+  </ol>
+  <div class="actions">
+   <button id="copy" type="button" aria-label="Copy PUBG creator code ReyTheGr3at" data-umami-event="Copy creator code">
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="dupe"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></g><path class="check" d="m4 12 5 5L20 6"/></svg>
-  <span>Copy</span>
+  <span>Copy code</span>
  </button>
-</section>
-<div id="status" role="status"></div>
+   <a href="https://accounts.krafton.com/v2/en/settings/creator-donation?code=ReyTheGr3at" target="_blank" rel="noopener noreferrer" data-umami-event="Open KRAFTON">Open KRAFTON<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+  </div>
+  <div id="status" role="status"></div>
+  <p class="supportNote">Using my code costs you nothing extra. I earn a share of eligible G-Coin purchases. On console, it counts when you spend the G-Coin.</p>
+ </div>
+</details>
 <nav aria-label="Watch and follow ReyTheGr3at">
 <a class="social tiktok" data-umami-event="TikTok" target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@reythegr3at">
  <svg aria-hidden="true" viewBox="0 0 32 32"><defs><path id="note" d="M17.8 2H23a7 7 0 0 0 7 7v5.2a12 12 0 0 1-7-2.17v9.31a9.26 9.26 0 1 1-9.26-9.26q.9 0 1.6.13v5.38a4.3 4.3 0 0 0-1.6-.33 4.05 4.05 0 1 0 4.06 4.08Z"/></defs><use href="#note" fill="#ff0050" x=".8" y=".7"/><use href="#note" fill="#24f8ec" x="-1.6" y="-1.35"/><use href="#note" fill="white" x="-.4" y="-.4"/></svg>
@@ -444,10 +488,28 @@ window.cleanAnalytics = function(type, payload) {
 <footer>I'm here for a good time, not a long time.</footer>
 <details class="privacy">
  <summary>Privacy</summary>
- <p>I use Umami to count visits, opens of Damage Lab and Secret Locations, social link clicks and taps on the creator code copy button. Umami processes your IP address and browser information to estimate visitor counts and approximate location. It also reports device type and the referring site when available. This page uses no tracking cookies and skips analytics when your browser signals Global Privacy Control or Do Not Track.</p>
+ <p>I use Umami to count visits, opens of Damage Lab and Secret Locations, social link clicks, creator guide opens, code copies and clicks to KRAFTON. Umami processes your IP address and browser information to estimate visitor counts and approximate location. It also reports device type and the referring site when available. This page uses no tracking cookies and skips analytics when your browser signals Global Privacy Control or Do Not Track.</p>
 </details>
 </main>
 <script>
+const guide=document.getElementById('creator-code');
+function openGuideFromLink(){
+ if(location.hash==='#creator-code'){
+  guide.open=true;
+  guide.scrollIntoView({block:'start'});
+ }
+}
+guide.addEventListener('toggle',()=>{
+ if(guide.open){
+  const bounds=guide.getBoundingClientRect();
+  if(bounds.bottom>window.innerHeight||bounds.top<0)guide.scrollIntoView({block:'start'});
+  if(!navigator.globalPrivacyControl && navigator.doNotTrack!=='1')window.umami?.track?.('Creator guide');
+ }else if(location.hash==='#creator-code'){
+  history.replaceState(null,'',location.pathname+location.search);
+ }
+});
+window.addEventListener('hashchange',openGuideFromLink);
+openGuideFromLink();
 const button=document.querySelector('#copy'),code=document.querySelector('#code'),label=button.querySelector('span'),feedback=document.querySelector('#status');
 let resetTimer;
 button.addEventListener('click',async()=>{
@@ -463,7 +525,7 @@ button.addEventListener('click',async()=>{
  if(copied){
   button.classList.add('ok');label.textContent='Copied';button.setAttribute('aria-label','Creator code copied');feedback.textContent='';
  }else feedback.textContent='Code selected. Use your device’s Copy command.';
- resetTimer=setTimeout(()=>{button.classList.remove('ok');label.textContent='Copy';button.setAttribute('aria-label','Copy PUBG creator code ReyTheGr3at');feedback.textContent=''},copied?2150:6500);
+ resetTimer=setTimeout(()=>{button.classList.remove('ok');label.textContent='Copy code';button.setAttribute('aria-label','Copy PUBG creator code ReyTheGr3at');feedback.textContent=''},copied?2150:6500);
 });
 </script>
 </body>
